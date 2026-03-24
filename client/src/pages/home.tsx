@@ -4,7 +4,6 @@ import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 
 type Currency = "USD" | "EUR" | "TRY";
 type Tab = "komisyon" | "karloss";
-type Platform = "steam" | "csfloat";
 
 const CURRENCY_SYMBOLS: Record<Currency, string> = {
   USD: "$",
@@ -240,56 +239,16 @@ function CSFloatPanel({ currency }: { currency: Currency }) {
   );
 }
 
-function PlatformButton({ value, selected, onChange, label, icon }: { value: Platform; selected: Platform; onChange: (v: Platform) => void; label: string; icon: React.ReactNode }) {
-  const isSelected = value === selected;
-  return (
-    <button
-      onClick={() => onChange(value)}
-      style={{
-        flex: 1,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "8px",
-        padding: "10px 16px",
-        borderRadius: "9px",
-        border: isSelected
-          ? value === "steam" ? "1px solid rgba(100,180,255,0.4)" : "1px solid rgba(255,140,0,0.4)"
-          : "1px solid rgba(255,255,255,0.08)",
-        background: isSelected
-          ? value === "steam" ? "rgba(100,180,255,0.12)" : "rgba(255,140,0,0.12)"
-          : "rgba(255,255,255,0.03)",
-        color: isSelected
-          ? value === "steam" ? "#64b4ff" : "#ff8c00"
-          : "rgba(255,255,255,0.4)",
-        fontFamily: "inherit",
-        fontSize: "13px",
-        fontWeight: 600,
-        cursor: "pointer",
-        transition: "all 0.16s ease",
-        outline: "none",
-      }}
-    >
-      {icon}
-      {label}
-    </button>
-  );
-}
 
 function ProfitLossCalculator({ currency }: { currency: Currency }) {
   const [buyPrice, setBuyPrice] = useState("");
   const [sellPrice, setSellPrice] = useState("");
-  const [platform, setPlatform] = useState<Platform>("steam");
 
   const symbol = CURRENCY_SYMBOLS[currency];
   const buy = parseFloat(buyPrice.replace(",", ".")) || 0;
   const sell = parseFloat(sellPrice.replace(",", ".")) || 0;
 
-  const netSell = sell > 0
-    ? platform === "steam" ? sell / 1.15 : sell * 0.98
-    : 0;
-  const commission = sell > 0 ? sell - netSell : 0;
-  const profitLoss = buy > 0 && sell > 0 ? netSell - buy : 0;
+  const profitLoss = buy > 0 && sell > 0 ? sell - buy : 0;
   const roi = buy > 0 && sell > 0 ? ((profitLoss / buy) * 100) : 0;
   const isProfit = profitLoss > 0;
   const isLoss = profitLoss < 0;
@@ -300,135 +259,94 @@ function ProfitLossCalculator({ currency }: { currency: Currency }) {
   const profitBorder = isProfit ? "rgba(74,222,128,0.2)" : isLoss ? "rgba(255,107,107,0.2)" : "rgba(255,255,255,0.08)";
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "560px", margin: "0 auto", width: "100%" }}>
       <div
         style={{
           background: "rgba(255,255,255,0.03)",
           border: "1px solid rgba(255,255,255,0.08)",
           borderRadius: "16px",
-          padding: "24px",
+          padding: "28px",
           display: "flex",
           flexDirection: "column",
-          gap: "20px",
+          gap: "18px",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          <label style={{ fontSize: "11px", fontWeight: 600, color: "rgba(255,255,255,0.4)", textTransform: "uppercase" as const, letterSpacing: "0.8px" }}>Satış Platformu</label>
-          <div style={{ display: "flex", gap: "8px" }}>
-            <PlatformButton value="steam" selected={platform} onChange={setPlatform} label="Steam (%15)" icon={<SiSteam size={16} />} />
-            <PlatformButton value="csfloat" selected={platform} onChange={setPlatform} label="CSFloat (%2)" icon={<CSFloatLogo size={18} />} />
-          </div>
-        </div>
-
         <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" as const }}>
           <div style={{ flex: 1, minWidth: "140px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <label style={{ fontSize: "11px", fontWeight: 600, color: "rgba(255,255,255,0.4)", textTransform: "uppercase" as const, letterSpacing: "0.8px" }}>Alış Fiyatı</label>
             <div style={{ position: "relative" }}>
-              <span style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", fontSize: "16px", fontWeight: 700, color: "rgba(255,255,255,0.35)", pointerEvents: "none" as const }}>{symbol}</span>
+              <span style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", fontSize: "18px", fontWeight: 700, color: "rgba(255,255,255,0.35)", pointerEvents: "none" as const }}>{symbol}</span>
               <input
                 data-testid="input-buy-price"
                 type="number" min="0" step="any"
                 value={buyPrice}
                 onChange={(e) => setBuyPrice(e.target.value)}
                 placeholder="0.00"
-                style={{ ...inputStyle("rgba(255,255,255,0.3)"), fontSize: "18px", padding: "12px 14px 12px 36px" }}
+                style={{ ...inputStyle("rgba(255,255,255,0.3)"), fontSize: "20px", padding: "14px 14px 14px 38px" }}
                 onFocus={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.4)"; }}
                 onBlur={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.12)"; }}
               />
             </div>
-            <p style={{ margin: 0, fontSize: "10px", color: "rgba(255,255,255,0.25)" }}>Ödediğiniz fiyat</p>
+            <p style={{ margin: 0, fontSize: "11px", color: "rgba(255,255,255,0.25)" }}>Ödediğiniz fiyat</p>
           </div>
 
           <div style={{ flex: 1, minWidth: "140px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <label style={{ fontSize: "11px", fontWeight: 600, color: "rgba(255,255,255,0.4)", textTransform: "uppercase" as const, letterSpacing: "0.8px" }}>Satış Fiyatı</label>
             <div style={{ position: "relative" }}>
-              <span style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", fontSize: "16px", fontWeight: 700, color: "rgba(255,255,255,0.35)", pointerEvents: "none" as const }}>{symbol}</span>
+              <span style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", fontSize: "18px", fontWeight: 700, color: "rgba(255,255,255,0.35)", pointerEvents: "none" as const }}>{symbol}</span>
               <input
                 data-testid="input-sell-price"
                 type="number" min="0" step="any"
                 value={sellPrice}
                 onChange={(e) => setSellPrice(e.target.value)}
                 placeholder="0.00"
-                style={{ ...inputStyle("rgba(255,255,255,0.3)"), fontSize: "18px", padding: "12px 14px 12px 36px" }}
+                style={{ ...inputStyle("rgba(255,255,255,0.3)"), fontSize: "20px", padding: "14px 14px 14px 38px" }}
                 onFocus={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.4)"; }}
                 onBlur={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.12)"; }}
               />
             </div>
-            <p style={{ margin: 0, fontSize: "10px", color: "rgba(255,255,255,0.25)" }}>Listelediğiniz fiyat</p>
+            <p style={{ margin: 0, fontSize: "11px", color: "rgba(255,255,255,0.25)" }}>Sattığınız fiyat</p>
           </div>
         </div>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" as const }}>
-          <div style={{ flex: 1, minWidth: "130px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "12px", padding: "16px" }}>
-            <p style={{ margin: "0 0 6px", fontSize: "11px", color: "rgba(255,255,255,0.35)", textTransform: "uppercase" as const, letterSpacing: "0.6px", fontWeight: 600 }}>Platform Komisyonu</p>
-            <p data-testid="text-pl-commission" style={{ margin: 0, fontSize: "20px", fontWeight: 800, color: hasValues ? "#ff6b6b" : "rgba(255,255,255,0.2)" }}>
-              -{symbol}{hasValues ? formatNumber(commission) : "0.00"}
-            </p>
+      <div
+        data-testid="card-profit-loss"
+        style={{
+          background: profitBg,
+          border: `1px solid ${profitBorder}`,
+          borderRadius: "14px",
+          padding: "24px 26px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "16px",
+        }}
+      >
+        <div>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
+            {isProfit ? <TrendingUp size={20} color="#4ade80" /> : isLoss ? <TrendingDown size={20} color="#ff6b6b" /> : <Minus size={20} color="#9ca3af" />}
+            <span style={{ fontSize: "13px", fontWeight: 700, color: "rgba(255,255,255,0.45)", textTransform: "uppercase" as const, letterSpacing: "0.7px" }}>
+              {isProfit ? "Kâr" : isLoss ? "Zarar" : "Kâr / Zarar"}
+            </span>
           </div>
-          <div style={{ flex: 1, minWidth: "130px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "12px", padding: "16px" }}>
-            <p style={{ margin: "0 0 6px", fontSize: "11px", color: "rgba(255,255,255,0.35)", textTransform: "uppercase" as const, letterSpacing: "0.6px", fontWeight: 600 }}>Satıştan Net</p>
-            <p data-testid="text-pl-net-sell" style={{ margin: 0, fontSize: "20px", fontWeight: 800, color: hasValues ? "#e2e8f0" : "rgba(255,255,255,0.2)" }}>
-              {symbol}{hasValues ? formatNumber(netSell) : "0.00"}
-            </p>
-          </div>
+          <p style={{ margin: 0, fontSize: "12px", color: "rgba(255,255,255,0.25)" }}>
+            {hasValues
+              ? `${symbol}${formatNumber(buy)} alış → ${symbol}${formatNumber(sell)} satış`
+              : "Alış ve satış fiyatlarını girin"}
+          </p>
         </div>
-
-        <div
-          data-testid="card-profit-loss"
-          style={{
-            background: profitBg,
-            border: `1px solid ${profitBorder}`,
-            borderRadius: "14px",
-            padding: "20px 22px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "16px",
-          }}
-        >
-          <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
-              {isProfit ? <TrendingUp size={18} color="#4ade80" /> : isLoss ? <TrendingDown size={18} color="#ff6b6b" /> : <Minus size={18} color="#9ca3af" />}
-              <span style={{ fontSize: "13px", fontWeight: 600, color: "rgba(255,255,255,0.45)", textTransform: "uppercase" as const, letterSpacing: "0.6px" }}>
-                {isProfit ? "Kâr" : isLoss ? "Zarar" : "Kâr / Zarar"}
-              </span>
-            </div>
-            <p style={{ margin: 0, fontSize: "10px", color: "rgba(255,255,255,0.25)" }}>
-              {hasValues ? `Alış: ${symbol}${formatNumber(buy)} → Net Satış: ${symbol}${formatNumber(netSell)}` : "Alış ve satış fiyatlarını girin"}
+        <div style={{ textAlign: "right" as const, flexShrink: 0 }}>
+          <p data-testid="text-profit-loss-amount" style={{ margin: 0, fontSize: "32px", fontWeight: 900, color: hasValues ? profitColor : "rgba(255,255,255,0.15)", letterSpacing: "-0.8px" }}>
+            {hasValues ? `${isProfit ? "+" : ""}${symbol}${formatNumber(profitLoss)}` : `${symbol}0.00`}
+          </p>
+          {hasValues && (
+            <p style={{ margin: "4px 0 0", fontSize: "14px", fontWeight: 700, color: profitColor }}>
+              {isProfit ? "+" : ""}{roi.toFixed(2)}% Getiri
             </p>
-          </div>
-          <div style={{ textAlign: "right" as const, flexShrink: 0 }}>
-            <p data-testid="text-profit-loss-amount" style={{ margin: 0, fontSize: "28px", fontWeight: 900, color: hasValues ? profitColor : "rgba(255,255,255,0.15)", letterSpacing: "-0.5px" }}>
-              {hasValues ? `${isProfit ? "+" : ""}${symbol}${formatNumber(profitLoss)}` : `${symbol}0.00`}
-            </p>
-            {hasValues && (
-              <p style={{ margin: "3px 0 0", fontSize: "13px", fontWeight: 700, color: profitColor }}>
-                {isProfit ? "+" : ""}{roi.toFixed(2)}% Getiri
-              </p>
-            )}
-          </div>
+          )}
         </div>
       </div>
-
-      {hasValues && (
-        <div style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.055)", borderRadius: "10px", padding: "14px 18px" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-            {[
-              { label: "Alış Fiyatı", value: `-${symbol}${formatNumber(buy)}`, color: "#ff6b6b" },
-              { label: `${platform === "steam" ? "Steam" : "CSFloat"} Komisyonu`, value: `-${symbol}${formatNumber(commission)}`, color: "#ff6b6b" },
-              { label: "Net Satış Geliri", value: `+${symbol}${formatNumber(netSell)}`, color: "#64b4ff" },
-              { label: "Net Kâr/Zarar", value: `${isProfit ? "+" : ""}${symbol}${formatNumber(profitLoss)}`, color: profitColor },
-            ].map((row) => (
-              <div key={row.label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: "13px", color: "rgba(255,255,255,0.4)" }}>{row.label}</span>
-                <span style={{ fontSize: "13px", fontWeight: 700, color: row.color }}>{row.value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -470,7 +388,7 @@ export default function Home() {
         <div style={{ display: "flex", gap: "6px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px", padding: "5px" }}>
           {([
             { key: "komisyon", label: "Komisyon Hesaplayıcı" },
-            { key: "karloss", label: "Alış/Satış Kâr & Zarar" },
+            { key: "karloss", label: "Kâr & Zarar" },
           ] as { key: Tab; label: string }[]).map(({ key, label }) => (
             <button
               key={key}
@@ -547,8 +465,8 @@ export default function Home() {
         {tab === "karloss" && (
           <>
             <div style={{ textAlign: "center" }}>
-              <h1 style={{ margin: "0 0 8px", fontSize: "clamp(20px, 4vw, 32px)", fontWeight: 800, color: "#ffffff", letterSpacing: "-0.6px" }}>Alış / Satış Kâr & Zarar</h1>
-              <p style={{ margin: 0, fontSize: "14px", color: "rgba(255,255,255,0.35)" }}>Skin alışveriş işlemlerinizdeki net kâr veya zararı hesaplayın</p>
+              <h1 style={{ margin: "0 0 8px", fontSize: "clamp(20px, 4vw, 32px)", fontWeight: 800, color: "#ffffff", letterSpacing: "-0.6px" }}>Kâr & Zarar</h1>
+              <p style={{ margin: 0, fontSize: "14px", color: "rgba(255,255,255,0.35)" }}>Alış ve satış fiyatlarınızı girerek net kâr veya zararınızı hesaplayın</p>
             </div>
             <ProfitLossCalculator currency={currency} />
           </>
