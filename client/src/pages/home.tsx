@@ -49,10 +49,13 @@ function CSFloatLogo({ size = 26 }: { size?: number }) {
         color: "#ff8c00",
         lineHeight: 1,
         fontWeight: 400,
+        width: `${size}px`,
+        height: `${size}px`,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         userSelect: "none",
+        transform: "translateX(2px)",
       }}
     >
       ƒ
