@@ -41,24 +41,13 @@ function CSTradeuXLogo({ size = 32 }: { size?: number }) {
 
 function CSFloatLogo({ size = 26 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="cfGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#ffb347" />
-          <stop offset="100%" stopColor="#e06500" />
-        </linearGradient>
-      </defs>
-      <circle cx="50" cy="50" r="45" fill="url(#cfGrad2)" />
-      <path
-        d="M65 34 C65 34 58 28 46 28 C34 28 24 37 24 50 C24 63 34 72 46 72 C55 72 62 67 65 61"
-        stroke="white"
-        strokeWidth="9"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <line x1="55" y1="48" x2="76" y2="48" stroke="white" strokeWidth="8" strokeLinecap="round" />
-      <line x1="55" y1="60" x2="76" y2="60" stroke="white" strokeWidth="8" strokeLinecap="round" />
-    </svg>
+    <img
+      src="/csfloat-logo.png"
+      alt="CSFloat"
+      width={size}
+      height={size}
+      style={{ borderRadius: Math.round(size * 0.22) + "px", display: "block" }}
+    />
   );
 }
 
