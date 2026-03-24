@@ -41,17 +41,22 @@ function CSTradeuXLogo({ size = 32 }: { size?: number }) {
 
 function CSFloatLogo({ size = 26 }: { size?: number }) {
   return (
-    <img
-      src="/csfloat-logo.png"
-      alt="CSFloat"
-      width={size}
-      height={size}
+    <span
       style={{
-        display: "block",
-        mixBlendMode: "screen",
-        borderRadius: "4px",
+        fontFamily: "Georgia, 'Times New Roman', serif",
+        fontStyle: "italic",
+        fontSize: `${size * 1.3}px`,
+        color: "#ff8c00",
+        lineHeight: 1,
+        fontWeight: 400,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        userSelect: "none",
       }}
-    />
+    >
+      ƒ
+    </span>
   );
 }
 
