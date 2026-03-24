@@ -39,15 +39,31 @@ function CSTradeuXLogo({ size = 32 }: { size?: number }) {
   );
 }
 
-function CSFloatLogo({ size = 26 }: { size?: number }) {
+function CSFloatLogo({ size = 26, color = "#ff8c00" }: { size?: number; color?: string }) {
   return (
-    <img
-      src="/csfloat-logo.png"
-      alt="CSFloat"
+    <svg
       width={size}
       height={size}
-      style={{ borderRadius: Math.round(size * 0.22) + "px", display: "block" }}
-    />
+      viewBox="0 0 100 100"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M63 18 C63 18 57 8 44 10 C32 12 26 24 26 36 L26 48"
+        stroke={color}
+        strokeWidth="11"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <line x1="18" y1="54" x2="56" y2="54" stroke={color} strokeWidth="11" strokeLinecap="round" />
+      <path
+        d="M26 54 L26 82 C26 88 22 94 14 92"
+        stroke={color}
+        strokeWidth="11"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
   );
 }
 
