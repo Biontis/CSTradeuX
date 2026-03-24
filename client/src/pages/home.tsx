@@ -48,18 +48,20 @@ function CSFloatLogo({ size = 26, color = "#ff8c00" }: { size?: number; color?: 
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
+      {/* Main stem: top hook → down → bottom left curl */}
       <path
-        d="M63 18 C63 18 57 8 44 10 C32 12 26 24 26 36 L26 48"
+        d="M67 24 C72 12 64 5 52 7 C40 9 33 20 33 33 L33 83 C33 90 27 97 17 94"
         stroke={color}
-        strokeWidth="11"
+        strokeWidth="12"
         strokeLinecap="round"
+        strokeLinejoin="round"
         fill="none"
       />
-      <line x1="18" y1="54" x2="56" y2="54" stroke={color} strokeWidth="11" strokeLinecap="round" />
+      {/* Crossbar */}
       <path
-        d="M26 54 L26 82 C26 88 22 94 14 92"
+        d="M17 51 L63 51"
         stroke={color}
-        strokeWidth="11"
+        strokeWidth="12"
         strokeLinecap="round"
         fill="none"
       />
